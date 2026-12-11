@@ -5,11 +5,10 @@ import { FormsModule } from '@angular/forms'; // <-- NgModel lives here
 import { AppComponent } from './app.component';
 import { ProductComponent } from './product/product.component';
 import { ProjectComponent } from './project/project.component';
-import { AngularWebStorageModule } from 'angular-web-storage';
 import { StorageService } from './storage.service';
 import { LocalStorageService } from './localStorageService';
 import { KeywordService } from './keyword.service';
-import { AppRoutingModule } from './/app-routing.module';
+import { AppRoutingModule } from './app-routing.module';
 import { ListComponent } from './list/list.component';
 import { TotalsComponent } from './totals/totals.component';
 import { CellsComponent } from './cells/cells.component';
@@ -26,10 +25,9 @@ import { CellsComponent } from './cells/cells.component';
   imports: [
     BrowserModule,
     FormsModule,
-    AngularWebStorageModule,
     AppRoutingModule
   ],
   bootstrap: [AppComponent],
-  providers: [StorageService, LocalStorageService, KeywordService, AngularWebStorageModule]
+  providers: [StorageService, LocalStorageService, KeywordService]
 })
 export class AppModule { }

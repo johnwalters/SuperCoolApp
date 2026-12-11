@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
-import { LocalStorageService, LocalStorage } from 'angular-web-storage';
+import { LocalStorageService } from './localStorageService';
 
 @Injectable()
 export class StorageService {
   constructor(public local: LocalStorageService) {}
 
   set(key: string, value: any) {
-    this.local.set(key, value);
+    this.local.writeObject(key, value);
   }
 
   remove(key: string) {
@@ -14,7 +14,7 @@ export class StorageService {
   }
 
   get(key: string) {
-    return this.local.get(key);
+    return this.local.readObject(key);
   }
 
   clear() {
